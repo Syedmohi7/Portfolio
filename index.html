@@ -2169,6 +2169,23 @@ body.dark.neon .cat-pill:hover{border-color:#22d3ee!important}
 #sk-bars .sg{border:none;margin:0;padding:0}
 .dl input[type=password]{width:100%;font:inherit;padding:.75rem .9rem;border:1.5px solid rgba(110,150,255,.4);border-radius:12px;background:#05071a;color:#fff}
 .dl input[type=password]:focus{border-color:#22d3ee;outline:none}
+/* ===== v6: smooth cursor + touch performance ===== */
+#cur,#cur-r{left:0!important;top:0!important;will-change:transform}
+#cur{transition:width .25s var(--spring),height .25s var(--spring),background .2s,border-radius .2s,opacity .2s!important}
+#cur-r{transition:width .25s var(--spring),height .25s var(--spring),border-color .2s,border-radius .2s!important}
+html{-webkit-tap-highlight-color:transparent}
+a,button,.cat-pill,.dcard,.sd,.mbn-item{touch-action:manipulation}
+@media(hover:none),(pointer:coarse){
+  #cur,#cur-r{display:none!important}
+  body,button,a,.cat-pill{cursor:auto!important}
+  .orbs{animation:none!important}
+  .fl,.orb{animation:none!important}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #mob-bottom-nav{background:rgba(6,8,28,.96)!important}
+  #nav.scrolled{background:rgba(4,5,13,.96)!important}
+  .dcard{background:rgba(10,14,42,.95)!important;will-change:auto;transition:none}
+  .dcard:hover{transform:none!important}
+}
 </style>
 </head>
 <body class="dark neon">
@@ -2875,9 +2892,14 @@ window.addEventListener('load', () => {
 /* ── CURSOR ── */
 const cur = document.getElementById('cur');
 const curR = document.getElementById('cur-r');
-let cx=0,cy=0,rx=0,ry=0;
-document.addEventListener('mousemove', e => { cx=e.clientX; cy=e.clientY; cur.style.left=cx+'px'; cur.style.top=cy+'px'; });
-(function raf(){ rx+=(cx-rx)*.13; ry+=(cy-ry)*.13; curR.style.left=rx+'px'; curR.style.top=ry+'px'; requestAnimationFrame(raf); })();
+let cx=-100,cy=-100,rx=-100,ry=-100,moved=false;
+document.addEventListener('pointermove', e => { if(e.pointerType==='touch')return; cx=e.clientX; cy=e.clientY; if(!moved){moved=true;rx=cx;ry=cy} }, {passive:true});
+(function raf(){
+  rx+=(cx-rx)*.38; ry+=(cy-ry)*.38;
+  cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';
+  curR.style.transform='translate3d('+rx+'px,'+ry+'px,0) translate(-50%,-50%)';
+  requestAnimationFrame(raf);
+})();
 
 function setCursorState(s) {
   ['c-link','c-btn','c-text'].forEach(c=>document.body.classList.remove(c));
@@ -3566,6 +3588,7 @@ $('#dlbtn').onclick=()=>{
   a.download='index.html';a.click();toast('Downloaded. Upload this file to your hosting.');
 };
 document.addEventListener('mousemove',e=>{
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const c=e.target.closest&&e.target.closest('.dcard');
   document.querySelectorAll('.dcard.tl').forEach(x=>{if(x!==c){x.style.transform='';x.classList.remove('tl')}});
   if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
