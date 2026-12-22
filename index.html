@@ -2186,7 +2186,23 @@ a,button,.cat-pill,.dcard,.sd,.mbn-item{touch-action:manipulation}
   .dcard:hover{transform:none!important}
 }
 </style>
-<style>@keyframes chip-ripple{to{transform:scale(2);opacity:0}}</style><style>@keyframes chip-ripple{to{transform:scale(2);opacity:0}}</style></head>
+<style>@keyframes chip-ripple{to{transform:scale(2);opacity:0}}</style><style>@keyframes chip-ripple{to{transform:scale(2);opacity:0}}</style><!-- Google Analytics 4: G-RNXF3DX661 -->
+<script>
+(function(){
+  var ID='G-RNXF3DX661';
+  if(location.protocol!=='https:')return;
+  var g=document.createElement('script');g.async=true;
+  g.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',ID);
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('a[data-resume]'))gtag('event','resume_download');
+  },true);
+})();
+</script>
+</head>
 <body class="dark neon c-btn">
 
 <!-- Infrastructure -->
